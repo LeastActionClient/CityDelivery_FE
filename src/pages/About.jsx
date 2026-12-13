@@ -88,8 +88,8 @@ const CANNOT = [
 
 const COFOUNDERS = [
   { name: 'Maha Lakshmi', image: cofounder1Image },
-  { name: 'Malathy', image: cofounder2Image },
-  { name: 'Kavitha', image: cofounder3Image },
+  { name: 'Dr M Prabhu', image: cofounder2Image },
+  { name: 'Eswaramoorthy', image: cofounder3Image },
   { name: 'Babu', image: cofounder4Image },
 ];
 
