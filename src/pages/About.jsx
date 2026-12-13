@@ -87,10 +87,10 @@ const CANNOT = [
 ];
 
 const COFOUNDERS = [
-  { name: 'Maha Lakshmi', image: cofounder1Image },
-  { name: 'Dr M Prabhu', image: cofounder2Image },
-  { name: 'Eswaramoorthy', image: cofounder3Image },
-  { name: 'Babu', image: cofounder4Image },
+  { name: 'S. Mahalakshmi ', image: cofounder1Image },
+  { name: 'Dr M. Prabhu', image: cofounder2Image },
+  { name: 'A. Eshwaramoorthy', image: cofounder3Image },
+  { name: 'M. Babu', image: cofounder4Image },
 ];
 
 /* ---------------------------------------------------------- local styles */

@@ -241,7 +241,7 @@ export default function Footer() {
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#FFC928]">Founder &amp; Chairman</p>
             <p className="mt-1 font-display text-2xl font-extrabold text-white">G. Gopinath</p>
             <p className="mt-5 text-sm font-bold uppercase tracking-[0.16em] text-[#FFC928]">Co-founders</p>
-            <p className="mt-1 text-base font-semibold text-white">Maha Lakshmi · Dr M Prabhu · Eswaramoorthy · Babu</p>
+            <p className="mt-1 text-base font-semibold text-white">S. Mahalakshmi  · Dr M. Prabhu · A. Eshwaramoorthy · M. Babu</p>
           </div>
         </motion.div>
       </div>
