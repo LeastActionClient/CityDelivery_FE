@@ -1,9 +1,12 @@
+import { useEffect, useRef } from 'react';
 import {
   Target,
   Eye,
   Smile,
   Compass,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   ClipboardList,
   PhoneCall,
   PackageCheck,
@@ -25,6 +28,11 @@ import { Reveal, Stagger, StaggerItem } from '../components/Reveal.jsx';
 import TiltCard from '../components/TiltCard.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import heroVisual from '../assets/image.png';
+import founderImage from '../assets/Founder.png';
+import cofounder1Image from '../assets/Cofounder1.png';
+import cofounder2Image from '../assets/Cofounder2.png';
+import cofounder3Image from '../assets/Cofounder3.png';
+import cofounder4Image from '../assets/Cofounder4.png';
 import SEO, { breadcrumbSchema, businessSchema, webPageSchema, websiteSchema } from '../components/SEO.jsx';
 
 /* ------------------------------------------------------------------ data */
@@ -78,6 +86,13 @@ const CANNOT = [
   'Start a delivery without confirming details with you',
 ];
 
+const COFOUNDERS = [
+  { name: 'Maha Lakshmi', image: cofounder1Image },
+  { name: 'Malathy', image: cofounder2Image },
+  { name: 'Kavitha', image: cofounder3Image },
+  { name: 'Babu', image: cofounder4Image },
+];
+
 /* ---------------------------------------------------------- local styles */
 
 const STYLES = `
@@ -97,7 +112,7 @@ const STYLES = `
   .ab-card3d:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-12px) translateZ(20px); box-shadow: 0 44px 60px -26px rgba(0,0,0,.5), 0 8px 0 -2px rgba(0,0,0,.22); }
   .ab-card3d .ab-pop { transform: translateZ(38px); }
 
-  .ab-rail { scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ab-rail { scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; touch-action: pan-x; }
   .ab-rail::-webkit-scrollbar { display: none; }
   .ab-snap { scroll-snap-align: center; }
 
@@ -138,6 +153,31 @@ function MarqueeRTL({ children, speed = 40, className = '' }) {
 /* ------------------------------------------------------------------ page */
 
 export default function About() {
+  const journeyRailRef = useRef(null);
+  const journeyPausedRef = useRef(false);
+
+  const scrollJourney = (direction) => {
+    journeyRailRef.current?.scrollBy({ left: direction * 360, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const rail = journeyRailRef.current;
+    if (!rail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const interval = window.setInterval(() => {
+      if (journeyPausedRef.current) return;
+
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 12;
+      if (atEnd) {
+        rail.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        rail.scrollBy({ left: 360, behavior: 'smooth' });
+      }
+    }, 3500);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <>
       <style>{STYLES}</style>
@@ -210,6 +250,83 @@ export default function About() {
         </div>
       </section>
 
+      {/* ---------------------------------------------- leadership */}
+      <section className="relative overflow-hidden bg-brand-dark py-24 text-white">
+        <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-brand-green/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden="true" />
+        <div className="container-x relative">
+          <SectionHeading
+            dark
+            eyebrow="The people behind the service"
+            title="Built with care, led by people who know the community."
+            description="A close-knit team with one shared purpose: making local delivery feel more human."
+          />
+
+          <Reveal className="mt-14">
+            <article className="relative grid overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.06] text-white shadow-lift backdrop-blur-xl lg:grid-cols-[0.8fr_1.2fr]">
+              <div className="absolute -left-8 -top-8 h-32 w-32 rounded-full border-[18px] border-brand-yellow/30" aria-hidden="true" />
+              <div className="relative m-4 min-h-[22rem] overflow-hidden rounded-[2rem] bg-brand-yellow sm:min-h-[30rem] lg:m-5">
+                <img
+                  src={founderImage}
+                  alt="Gopinath, Founder and Chairman of City Delivery Services"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                  decoding="async"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 to-transparent" aria-hidden="true" />
+                <span className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-dark shadow-lg">
+                  Founder &amp; Chairman
+                </span>
+              </div>
+              <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+                <span className="text-6xl font-black leading-none text-brand-yellow/30" aria-hidden="true">“</span>
+                <h3 className="-mt-3 text-4xl font-extrabold sm:text-5xl">Gopinath</h3>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+                  City Delivery Services is guided by a simple belief: local service should feel personal, dependable and easy to reach. Gopinath leads the team with that promise at the centre of every request.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3 text-sm font-bold">
+                  <span className="rounded-full bg-brand-yellow px-4 py-2 text-brand-dark">Personal service</span>
+                  <span className="rounded-full border border-white/15 px-4 py-2 text-white/75">Community first</span>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          <div className="mt-20">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="eyebrow">Our leadership team</span>
+                <h3 className="mt-5 text-3xl font-extrabold sm:text-4xl">Co-founders</h3>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-white/55 sm:text-right">
+                The people who bring local knowledge, warmth and care to every delivery.
+              </p>
+            </div>
+            <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {COFOUNDERS.map((person) => (
+                <StaggerItem key={person.name}>
+                  <article className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] shadow-lift backdrop-blur-xl">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-brand-yellow/20">
+                      <img
+                        src={person.image}
+                        alt={`${person.name}, Co-founder of City Delivery Services`}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent opacity-70" aria-hidden="true" />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="text-xl font-extrabold">{person.name}</h3>
+                      <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-brand-yellow">Co-founder</p>
+                    </div>
+                  </article>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
+        </div>
+      </section>
+
       {/* ----------------------------------- right-to-left keyword marquee */}
       <section aria-hidden="true" className="-rotate-1 bg-brand-yellow py-5 shadow-lift">
         <MarqueeRTL speed={34}>
@@ -245,14 +362,43 @@ export default function About() {
       {/* ------------------------- journey: horizontal 3D scroll rail */}
       <section className="overflow-hidden py-24">
         <div className="container-x">
-          <SectionHeading eyebrow="How a request travels" title="From your form to your front door" />
-          <p className="mt-4 hidden items-center gap-2 text-sm font-semibold text-brand-muted sm:flex">
-            <ArrowRight size={16} /> Scroll sideways to follow the journey
-          </p>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <SectionHeading align="left" eyebrow="How a request travels" title="From your form to your front door" />
+              <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-brand-muted">
+                <ArrowRight size={16} /> Swipe or use the arrows to follow the journey
+              </p>
+            </div>
+            <div className="flex gap-3 self-start sm:self-end" aria-label="Journey card navigation">
+              <button
+                type="button"
+                onClick={() => scrollJourney(-1)}
+                className="grid h-12 w-12 place-items-center rounded-full border-2 border-brand-dark text-brand-dark transition-colors hover:bg-brand-dark hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2"
+                aria-label="Show previous journey cards"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollJourney(1)}
+                className="grid h-12 w-12 place-items-center rounded-full bg-brand-dark text-white transition-colors hover:bg-brand-green focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2"
+                aria-label="Show next journey cards"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="ab-stage mt-12">
-          <div className="ab-rail flex gap-6 overflow-x-auto px-6 pb-12 pt-6 sm:px-[max(1.5rem,calc((100vw-72rem)/2))]">
+          <div
+            ref={journeyRailRef}
+            className="ab-rail flex cursor-grab gap-6 overflow-x-auto px-6 pb-12 pt-6 active:cursor-grabbing sm:px-[max(1.5rem,calc((100vw-72rem)/2))]"
+            onMouseEnter={() => { journeyPausedRef.current = true; }}
+            onMouseLeave={() => { journeyPausedRef.current = false; }}
+            onFocus={() => { journeyPausedRef.current = true; }}
+            onBlur={() => { journeyPausedRef.current = false; }}
+          >
             {JOURNEY.map((s) => (
               <article
                 key={s.step}
