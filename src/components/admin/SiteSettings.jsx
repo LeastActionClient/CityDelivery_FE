@@ -110,7 +110,7 @@ export default function SiteSettings({ apiKey, onUnauthorized }) {
   const preview = serializeCities(cities);
 
   return (
-    <section className="mt-6 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-black/5 sm:p-8">
+    <section className="mt-6 rounded-3xl bg-white p-4 shadow-soft ring-1 ring-black/5 sm:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex items-center gap-2 text-lg font-extrabold text-brand-dark">
@@ -198,7 +198,7 @@ export default function SiteSettings({ apiKey, onUnauthorized }) {
           )}
         </div>
 
-        <div className="mt-4 rounded-2xl bg-brand-light px-4 py-3 text-sm font-medium text-brand-muted">
+        <div className="mt-4 break-words rounded-2xl bg-brand-light px-4 py-3 text-sm font-medium text-brand-muted">
           <span className="font-bold text-brand-dark">Footer preview:</span> {preview || '—'}
         </div>
         <div className="mt-2 text-right text-xs font-medium text-brand-muted">
@@ -208,7 +208,7 @@ export default function SiteSettings({ apiKey, onUnauthorized }) {
         <button
           type="submit"
           disabled={loading || saving || cities.length === 0}
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-dark px-5 py-3 text-sm font-bold text-brand-yellow transition hover:bg-black disabled:opacity-50"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-dark px-5 py-3 text-sm font-bold text-brand-yellow transition hover:bg-black disabled:opacity-50 sm:w-auto"
         >
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {saving ? 'Saving…' : 'Save changes'}

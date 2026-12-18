@@ -50,7 +50,7 @@ function dash(value) {
 }
 function Detail({ label, children }) {
   return (
-    <div className="rounded-2xl bg-brand-light/70 p-4">
+    <div className="min-w-0 rounded-2xl bg-brand-light/70 p-4">
       <div className="text-xs font-extrabold uppercase tracking-[0.12em] text-brand-muted">{label}</div>
       <div className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-brand-text">{children}</div>
     </div>
@@ -198,25 +198,25 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
 
   return (
     <section className="mt-8">
-      <div className="rounded-4xl bg-brand-dark p-6 text-white shadow-lift sm:p-8">
+      <div className="rounded-4xl bg-brand-dark p-5 text-white shadow-lift sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-yellow">Rider management</p>
-            <h2 className="mt-2 text-3xl font-extrabold">Rider applications</h2>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">Rider applications</h2>
             <p className="mt-2 text-white/65">{total} application{total === 1 ? '' : 's'}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={openSettings} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20">
+            <button type="button" onClick={openSettings} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 sm:flex-initial">
               <Settings2 size={16} /> Requirements
             </button>
-            <button type="button" onClick={() => load()} disabled={loading} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 disabled:opacity-50">
+            <button type="button" onClick={() => load()} disabled={loading} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 disabled:opacity-50 sm:flex-initial">
               <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Refresh
             </button>
           </div>
         </div>
 
-        <div className="mt-6 grid gap-4 rounded-3xl bg-white/10 p-4 md:grid-cols-[1fr,220px,auto]">
-          <label className="block text-sm font-bold">
+        <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl bg-white/10 p-4 md:grid-cols-[1fr,220px,auto]">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">Search</span>
             <span className="relative block">
               <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
@@ -224,7 +224,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
                 placeholder="Name, mobile, area or ID" className="w-full rounded-xl border-0 bg-white/15 py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-white/45 focus:ring-2 focus:ring-brand-yellow" />
             </span>
           </label>
-          <label className="block text-sm font-bold">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">Status</span>
             <select value={status} onChange={(event) => { setStatus(event.target.value); load(1, event.target.value, query); }}
               className="w-full rounded-xl border-0 bg-white px-3 py-2.5 text-sm font-bold text-brand-dark">
@@ -232,7 +232,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
               {RIDER_STATUSES.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
           </label>
-          <label className="block text-sm font-bold">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">Sensitive data key</span>
             <span className="relative block">
               <input type={showSensitive ? 'text' : 'password'} value={sensitiveKey} onChange={(event) => changeSensitiveKey(event.target.value)}
@@ -244,7 +244,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
             </span>
           </label>
         </div>
-        <button type="button" onClick={() => load(1, status, query)} className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-2 text-sm font-bold text-brand-dark">
+        <button type="button" onClick={() => load(1, status, query)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-yellow px-4 py-2 text-sm font-bold text-brand-dark sm:w-auto">
           <Search size={15} /> Search applications
         </button>
         {!sensitiveKey && <p className="mt-3 flex items-center gap-2 text-xs text-white/55"><ShieldAlert size={15} /> Bank, identity and restricted documents are hidden until the sensitive key is entered.</p>}
@@ -267,7 +267,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
                   <span className={`rounded-full px-3 py-1 text-xs font-bold ${riderStatusClass(item.applicationStatus)}`}>{item.applicationStatus}</span>
                   {item.active && <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Active</span>}
                 </div>
-                <h3 className="mt-3 text-xl font-extrabold text-brand-dark">{dash(item.personalInformation?.fullName)}</h3>
+                <h3 className="mt-3 break-words text-xl font-extrabold text-brand-dark">{dash(item.personalInformation?.fullName)}</h3>
                 <p className="mt-1 truncate text-sm text-brand-muted">
                   {dash(item.vehicleInformation?.vehicleType)} · {dash(item.address?.area)} · {formatDate(item.createdAt)}
                 </p>
@@ -279,7 +279,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
       )}
 
       {pages > 1 && (
-        <div className="mt-6 flex items-center justify-between rounded-3xl bg-white p-4 shadow-soft">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-soft">
           <button type="button" disabled={page <= 1 || loading} onClick={() => load(page - 1)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-brand-dark disabled:opacity-40"><ChevronLeft size={17} /> Previous</button>
           <span className="text-sm font-bold text-brand-muted">Page {page} of {pages}</span>
           <button type="button" disabled={page >= pages || loading} onClick={() => load(page + 1)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-brand-dark disabled:opacity-40">Next <ChevronRight size={17} /></button>
@@ -340,7 +340,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
                   <span className={`rounded-full px-3 py-1 text-xs font-bold ${riderStatusClass(detail.applicationStatus)}`}>{detail.applicationStatus}</span>
                   {detail.riderId && <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">ID: {detail.riderId}</span>}
                 </div>
-                <h3 className="mt-3 text-3xl font-extrabold text-brand-dark">{dash(detail.personalInformation?.fullName)}</h3>
+                <h3 className="mt-3 break-words text-2xl font-extrabold text-brand-dark sm:text-3xl">{dash(detail.personalInformation?.fullName)}</h3>
                 <p className="mt-1 text-sm text-brand-muted">Submitted {formatDate(detail.createdAt)}</p>
               </div>
               <button type="button" onClick={closeDetail} aria-label="Close rider details" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-light transition hover:bg-red-50 hover:text-red-600"><X size={20} /></button>

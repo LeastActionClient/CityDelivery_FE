@@ -176,12 +176,12 @@ function RequestCard({ item, apiKey, onStatusChange }) {
           <h2 className="mt-3 truncate text-xl font-extrabold text-brand-dark">{valueOrDash(item.customerName)}</h2>
           <p className="mt-1 truncate text-sm text-brand-muted">{requestSummary(item)}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
           <select
             value={item.status}
             onChange={changeStatus}
             onClick={(event) => event.stopPropagation()}
-            className="rounded-xl border-0 bg-brand-light px-3 py-2 text-sm font-bold text-brand-dark ring-1 ring-black/10"
+            className="w-full rounded-xl border-0 bg-brand-light px-3 py-2 text-sm font-bold text-brand-dark ring-1 ring-black/10 sm:w-auto"
             aria-label={`Update status for ${item.requestId}`}
           >
             {STATUSES.map((status) => <option key={status} value={status}>{status}</option>)}
@@ -312,12 +312,12 @@ export default function Admin() {
   return (
     <>
       <SEO title="Admin | City Delivery Services" description="Private administration area." path="/admin" noindex />
-      <main className="min-h-screen bg-brand-light px-4 py-6 sm:px-8 sm:py-10">
-      <div className="mx-auto max-w-6xl">
-        <header className="flex flex-col gap-5 rounded-4xl bg-brand-dark p-6 text-white shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
+      <main className="min-h-screen overflow-x-hidden bg-brand-light px-3 py-4 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto w-full min-w-0 max-w-7xl">
+        <header className="flex min-w-0 flex-col gap-5 overflow-hidden rounded-4xl bg-brand-dark p-5 text-white shadow-lift sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:p-8">
+          <div className="min-w-0">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-yellow">City Delivery Services</p>
-            <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
+            <h1 className="mt-2 break-words text-2xl font-extrabold sm:text-4xl">
               {tab === 'requests'
                 ? 'Customer requests'
                 : tab === 'supermarket'
@@ -326,7 +326,7 @@ export default function Admin() {
                   ? 'Site settings'
                   : 'Admin dashboard'}
             </h1>
-            <p className="mt-2 text-white/65">
+            <p className="mt-2 max-w-3xl break-words text-sm text-white/65 sm:text-base">
               {tab === 'riders'
                 ? 'Review rider applications and onboarding'
                 : tab === 'supermarket'
@@ -338,30 +338,30 @@ export default function Admin() {
                     : `${total} submitted request${total === 1 ? '' : 's'}`}
             </p>
           </div>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => loadRequests()} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20" disabled={loading}>
+          <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
+            <button type="button" onClick={() => loadRequests()} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 sm:w-auto" disabled={loading}>
               <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Refresh
             </button>
-            <button type="button" onClick={logout} className="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-2.5 text-sm font-bold text-brand-dark transition hover:bg-yellow-300">
+            <button type="button" onClick={logout} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-yellow px-4 py-2.5 text-sm font-bold text-brand-dark transition hover:bg-yellow-300 sm:w-auto">
               <LogOut size={16} /> Log out
             </button>
           </div>
         </header>
 
-        <div className="mt-6 flex gap-2 rounded-2xl bg-white p-2 shadow-soft ring-1 ring-black/5">
-          <button type="button" onClick={() => setTab('requests')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'requests' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+        <div className="admin-scroll mt-4 flex snap-x gap-2 overflow-x-auto rounded-2xl bg-white p-2 shadow-soft ring-1 ring-black/5 sm:mt-6 sm:flex-wrap" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" aria-selected={tab === 'requests'} onClick={() => setTab('requests')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'requests' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Customer requests
           </button>
-          <button type="button" onClick={() => setTab('riders')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'riders' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+          <button type="button" role="tab" aria-selected={tab === 'riders'} onClick={() => setTab('riders')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'riders' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Rider applications
           </button>
-          <button type="button" onClick={() => setTab('franchises')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'franchises' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+          <button type="button" role="tab" aria-selected={tab === 'franchises'} onClick={() => setTab('franchises')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'franchises' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Franchise applications
           </button>
-          <button type="button" onClick={() => setTab('site')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'site' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+          <button type="button" role="tab" aria-selected={tab === 'site'} onClick={() => setTab('site')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'site' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Site settings
           </button>
-          <button type="button" onClick={() => setTab('supermarket')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'supermarket' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+          <button type="button" role="tab" aria-selected={tab === 'supermarket'} onClick={() => setTab('supermarket')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'supermarket' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Supermarket Management
           </button>
         </div>
@@ -390,9 +390,9 @@ export default function Admin() {
         <>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-sm font-bold text-brand-dark"><ClipboardList size={18} className="text-brand-green" /> All submitted details</div>
-          <label className="flex items-center gap-3 text-sm font-bold text-brand-dark">
+          <label className="flex flex-col gap-1.5 text-sm font-bold text-brand-dark sm:flex-row sm:items-center sm:gap-3">
             Filter status
-            <select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); loadRequests(apiKey, 1, event.target.value); }} className="rounded-xl border-0 bg-white px-3 py-2 font-semibold ring-1 ring-black/10">
+            <select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); loadRequests(apiKey, 1, event.target.value); }} className="w-full rounded-xl border-0 bg-white px-3 py-2 font-semibold ring-1 ring-black/10 sm:w-auto">
               <option value="">All statuses</option>
               {STATUSES.map((itemStatus) => <option key={itemStatus} value={itemStatus}>{itemStatus}</option>)}
             </select>
@@ -411,7 +411,7 @@ export default function Admin() {
         )}
 
         {pages > 1 && (
-          <div className="mt-7 flex items-center justify-between rounded-3xl bg-white p-4 shadow-soft">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-soft">
             <button type="button" disabled={page <= 1 || loading} onClick={() => loadRequests(apiKey, page - 1, status)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-brand-dark transition hover:bg-brand-light disabled:opacity-40"><ChevronLeft size={17} /> Previous</button>
             <span className="text-sm font-bold text-brand-muted">Page {page} of {pages}</span>
             <button type="button" disabled={page >= pages || loading} onClick={() => loadRequests(apiKey, page + 1, status)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-brand-dark transition hover:bg-brand-light disabled:opacity-40">Next <ChevronRight size={17} /></button>

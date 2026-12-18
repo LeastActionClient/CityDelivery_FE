@@ -67,7 +67,7 @@ function vehicleSummary(item) {
 }
 function Detail({ label, children, className = '' }) {
   return (
-    <div className={`rounded-2xl bg-brand-light/70 p-4 ${className}`}>
+    <div className={`min-w-0 rounded-2xl bg-brand-light/70 p-4 ${className}`}>
       <div className="text-xs font-extrabold uppercase tracking-[0.12em] text-brand-muted">{label}</div>
       <div className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-brand-text">{children}</div>
     </div>
@@ -277,15 +277,15 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
 
   return (
     <section className="mt-8">
-      <div className="rounded-4xl bg-brand-dark p-6 text-white shadow-lift sm:p-8">
+      <div className="rounded-4xl bg-brand-dark p-5 text-white shadow-lift sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-yellow">Franchise management</p>
-            <h2 className="mt-2 text-3xl font-extrabold">Franchise applications</h2>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">Franchise applications</h2>
             <p className="mt-2 text-white/65">{total} application{total === 1 ? '' : 's'} · role: {role}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={openSettings} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20">
+            <button type="button" onClick={openSettings} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 sm:flex-initial">
               <Settings2 size={16} /> Fee & policy
             </button>
             <div className="relative">
@@ -293,7 +293,7 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
                 <ShieldCheck size={16} /> Role <ChevronRight size={14} className={showRole ? 'rotate-90' : ''} />
               </button>
               {showRole && (
-                <div className="absolute right-0 z-20 mt-2 w-48 rounded-2xl bg-white p-2 text-brand-dark shadow-lift ring-1 ring-black/5">
+                <div className="absolute left-0 z-20 mt-2 w-48 rounded-2xl bg-white p-2 text-brand-dark shadow-lift ring-1 ring-black/5 sm:left-auto sm:right-0">
                   {ROLES.map((item) => (
                     <button key={item} type="button" onClick={() => changeRole(item)} className={`block w-full rounded-xl px-3 py-2 text-left text-sm font-bold transition ${item === role ? 'bg-brand-yellow' : 'hover:bg-brand-light'}`}>
                       {item}
@@ -302,14 +302,14 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
                 </div>
               )}
             </div>
-            <button type="button" onClick={() => load()} disabled={loading} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 disabled:opacity-50">
+            <button type="button" onClick={() => load()} disabled={loading} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold transition hover:bg-white/20 disabled:opacity-50 sm:flex-initial">
               <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Refresh
             </button>
           </div>
         </div>
 
-        <div className="mt-6 grid gap-4 rounded-3xl bg-white/10 p-4 md:grid-cols-2 lg:grid-cols-[1.3fr,1fr,1fr,1fr]">
-          <label className="block text-sm font-bold">
+        <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl bg-white/10 p-4 md:grid-cols-2 lg:grid-cols-[1.3fr,1fr,1fr,1fr]">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">Search</span>
             <span className="relative block">
               <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
@@ -322,18 +322,18 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
               />
             </span>
           </label>
-          <label className="block text-sm font-bold">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">Status</span>
             <select value={status} onChange={(event) => { setStatus(event.target.value); load(1, { status: event.target.value }); }} className="w-full rounded-xl border-0 bg-white px-3 py-2.5 text-sm font-bold text-brand-dark">
               <option value="">All statuses</option>
               {FRANCHISE_STATUSES.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
           </label>
-          <label className="block text-sm font-bold">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">City</span>
             <input value={city} onChange={(event) => setCity(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && load(1, { city: event.target.value })} placeholder="City" className="w-full rounded-xl border-0 bg-white/15 px-3 py-2.5 text-sm text-white placeholder:text-white/45 focus:ring-2 focus:ring-brand-yellow" />
           </label>
-          <label className="block text-sm font-bold">
+          <label className="block min-w-0 text-sm font-bold">
             <span className="mb-1.5 block text-white/70">Payment</span>
             <select value={payment} onChange={(event) => { setPayment(event.target.value); load(1, { payment: event.target.value }); }} className="w-full rounded-xl border-0 bg-white px-3 py-2.5 text-sm font-bold text-brand-dark">
               <option value="">All payments</option>
@@ -342,7 +342,7 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
             </select>
           </label>
         </div>
-        <button type="button" onClick={() => load(1)} className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-2 text-sm font-bold text-brand-dark">
+        <button type="button" onClick={() => load(1)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-yellow px-4 py-2 text-sm font-bold text-brand-dark sm:w-auto">
           <Search size={15} /> Search applications
         </button>
         {!canWrite && <p className="mt-3 flex items-center gap-2 text-xs text-white/55"><Eye size={15} /> Support role has read-only access for status changes and notes.</p>}
@@ -377,7 +377,7 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
       )}
 
       {pages > 1 && (
-        <div className="mt-6 flex items-center justify-between rounded-3xl bg-white p-4 shadow-soft">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-soft">
           <button type="button" disabled={page <= 1 || loading} onClick={() => load(page - 1)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-brand-dark disabled:opacity-40"><ChevronLeft size={17} /> Previous</button>
           <span className="text-sm font-bold text-brand-muted">Page {page} of {pages}</span>
           <button type="button" disabled={page >= pages || loading} onClick={() => load(page + 1)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-brand-dark disabled:opacity-40">Next <ChevronRight size={17} /></button>
@@ -432,7 +432,7 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
                   <span className={`rounded-full px-3 py-1 text-xs font-bold ${franchiseStatusClass(detail.applicationStatus)}`}>{detail.applicationStatus}</span>
                   {detail.franchiseId && <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900">ID: {detail.franchiseId}</span>}
                 </div>
-                <h3 className="mt-3 text-3xl font-extrabold text-brand-dark">{dash(detail.fullName)}</h3>
+                <h3 className="mt-3 break-words text-2xl font-extrabold text-brand-dark sm:text-3xl">{dash(detail.fullName)}</h3>
                 <p className="mt-1 text-sm text-brand-muted">Submitted {formatDate(detail.createdAt)}</p>
               </div>
               <button type="button" onClick={closeDetail} aria-label="Close franchise details" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-light transition hover:bg-red-50 hover:text-red-600"><X size={20} /></button>
@@ -512,7 +512,7 @@ export default function FranchiseManagement({ apiKey, onUnauthorized }) {
                       disabled={busy}
                     />
                   </div>
-                  <button type="button" onClick={markFeePaid} disabled={busy} className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-4 py-2.5 text-sm font-extrabold text-white disabled:opacity-50">
+                  <button type="button" onClick={markFeePaid} disabled={busy} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-green px-4 py-2.5 text-sm font-extrabold text-white disabled:opacity-50 sm:w-auto">
                     <BadgeCheck size={16} /> Mark fee paid (offline)
                   </button>
                 </div>

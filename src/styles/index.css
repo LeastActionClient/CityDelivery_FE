@@ -77,6 +77,14 @@
   background-size: 22px 22px;
 }
 
+.admin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 132, 71, 0.35) transparent;
+}
+.admin-scroll::-webkit-scrollbar { height: 6px; }
+.admin-scroll::-webkit-scrollbar-track { background: transparent; }
+.admin-scroll::-webkit-scrollbar-thumb { background: rgba(22, 132, 71, 0.35); border-radius: 999px; }
+
 /* Skeleton shimmer for loading placeholders */
 .skeleton { position: relative; overflow: hidden; background: rgba(255, 201, 40, 0.18); }
 .skeleton::after {
