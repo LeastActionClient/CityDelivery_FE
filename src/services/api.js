@@ -293,3 +293,21 @@ export function retryAdminFranchiseNotifications(apiKey, role, id) {
     headers: franchiseAdminHeaders(apiKey, role),
   });
 }
+
+function supermarketHeaders(apiKey, json = false) {
+  return { 'x-api-key': apiKey, ...(json ? { 'Content-Type': 'application/json' } : {}) };
+}
+export function getSupermarketDashboard(apiKey) { return request('/supermarket/dashboard', { headers: supermarketHeaders(apiKey) }); }
+export function getSupermarketOrders(apiKey, params = {}) { const query = new URLSearchParams(params); return request(`/supermarket/orders?${query}`, { headers: supermarketHeaders(apiKey) }); }
+export function createSupermarketTestOrder(apiKey, payload) { return request('/supermarket/orders/test', { method: 'POST', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(payload) }); }
+export function deleteSupermarketTestOrders(apiKey) { return request('/supermarket/orders/test', { method: 'DELETE', headers: supermarketHeaders(apiKey) }); }
+export function getSupermarketOrder(apiKey, id) { return request(`/supermarket/orders/${encodeURIComponent(id)}`, { headers: supermarketHeaders(apiKey) }); }
+export function updateSupermarketStatus(apiKey, id, payload) { return request(`/supermarket/orders/${encodeURIComponent(id)}/status`, { method: 'PATCH', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(payload) }); }
+export function assignSupermarketRider(apiKey, id, riderId, reassign = false) { return request(`/supermarket/orders/${encodeURIComponent(id)}/${reassign ? 'reassign-rider' : 'assign-rider'}`, { method: 'POST', headers: supermarketHeaders(apiKey, true), body: JSON.stringify({ riderId }) }); }
+export function getSupermarketRiders(apiKey) { return request('/supermarket/riders', { headers: supermarketHeaders(apiKey) }); }
+export function getSupermarketDeliveries(apiKey, type = 'active') { return request(`/supermarket/deliveries/${type}`, { headers: supermarketHeaders(apiKey) }); }
+export function getSupermarketReports(apiKey, params = {}) { return request(`/supermarket/reports?${new URLSearchParams(params)}`, { headers: supermarketHeaders(apiKey) }); }
+export function getSupermarketIntegrationSettings(apiKey) { return request('/supermarket/integration/settings', { headers: supermarketHeaders(apiKey) }); }
+export function saveSupermarketIntegrationSettings(apiKey, payload) { return request('/supermarket/integration/settings', { method: 'PATCH', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(payload) }); }
+export function testSupermarketIntegration(apiKey) { return request('/supermarket/integration/test', { method: 'POST', headers: supermarketHeaders(apiKey) }); }
+export function syncSupermarketOrders(apiKey, updatedSince) { return request('/supermarket/integration/sync', { method: 'POST', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(updatedSince ? { updatedSince } : {}) }); }

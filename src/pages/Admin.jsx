@@ -24,6 +24,7 @@ import SEO from '../components/SEO.jsx';
 import RiderManagement from '../components/admin/RiderManagement.jsx';
 import FranchiseManagement from '../components/admin/FranchiseManagement.jsx';
 import SiteSettings from '../components/admin/SiteSettings.jsx';
+import SupermarketManagement from '../components/admin/SupermarketManagement.jsx';
 
 const STORAGE_KEY = 'city-delivery-admin-api-key';
 const STATUSES = ['Pending', 'Reviewing', 'Contacted', 'Completed', 'Cancelled'];
@@ -319,6 +320,8 @@ export default function Admin() {
             <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
               {tab === 'requests'
                 ? 'Customer requests'
+                : tab === 'supermarket'
+                  ? 'Supermarket Management'
                 : tab === 'site'
                   ? 'Site settings'
                   : 'Admin dashboard'}
@@ -326,6 +329,8 @@ export default function Admin() {
             <p className="mt-2 text-white/65">
               {tab === 'riders'
                 ? 'Review rider applications and onboarding'
+                : tab === 'supermarket'
+                  ? 'Karpagam CO-OP SuperMarket delivery operations'
                 : tab === 'franchises'
                   ? 'Review franchise applications, payments and onboarding'
                   : tab === 'site'
@@ -356,9 +361,17 @@ export default function Admin() {
           <button type="button" onClick={() => setTab('site')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'site' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Site settings
           </button>
+          <button type="button" onClick={() => setTab('supermarket')} className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab === 'supermarket' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+            Supermarket Management
+          </button>
         </div>
 
-        {tab === 'site' ? (
+        {tab === 'supermarket' ? (
+          <SupermarketManagement
+            apiKey={apiKey}
+            onUnauthorized={() => { clearKey(); setApiKey(''); setLoginError('That admin key was not accepted.'); }}
+          />
+        ) : tab === 'site' ? (
           <SiteSettings
             apiKey={apiKey}
             onUnauthorized={() => { clearKey(); setApiKey(''); setLoginError('That admin key was not accepted.'); }}
