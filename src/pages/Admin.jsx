@@ -253,7 +253,7 @@ export default function Admin() {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState('requests');
+  const [tab, setTab] = useState('supermarket');
 
   const loadRequests = useCallback(async (key = apiKey, nextPage = page, nextStatus = status) => {
     if (!key) return false;
@@ -349,6 +349,9 @@ export default function Admin() {
         </header>
 
         <div className="admin-scroll mt-4 flex snap-x gap-2 overflow-x-auto rounded-2xl bg-white p-2 shadow-soft ring-1 ring-black/5 sm:mt-6 sm:flex-wrap" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" aria-selected={tab === 'supermarket'} onClick={() => setTab('supermarket')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'supermarket' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+            Supermarket Management
+          </button>
           <button type="button" role="tab" aria-selected={tab === 'requests'} onClick={() => setTab('requests')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'requests' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Customer requests
           </button>
@@ -360,9 +363,6 @@ export default function Admin() {
           </button>
           <button type="button" role="tab" aria-selected={tab === 'site'} onClick={() => setTab('site')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'site' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Site settings
-          </button>
-          <button type="button" role="tab" aria-selected={tab === 'supermarket'} onClick={() => setTab('supermarket')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'supermarket' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
-            Supermarket Management
           </button>
         </div>
 
