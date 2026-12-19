@@ -56,6 +56,7 @@ export default function BecomeRider() {
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <Button to="/rider/register">Apply now</Button>
           <Button to="/rider/status" variant="outline">Check application status</Button>
+          <Button to="/rider/login" variant="outline">Rider login</Button>
         </div>
       </PageHero>
 
