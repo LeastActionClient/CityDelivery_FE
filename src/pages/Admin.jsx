@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Store,
 } from 'lucide-react';
-import { ApiError, getAdminRequests, updateAdminRequestStatus } from '../services/api.js';
+import { ApiError, getAdminContactMessages, getAdminRequests, updateAdminRequestStatus } from '../services/api.js';
 import responsiveHeroBackground from '../assets/resposiveImage.png';
 import SEO from '../components/SEO.jsx';
 import RiderManagement from '../components/admin/RiderManagement.jsx';
@@ -242,6 +242,35 @@ function RequestCard({ item, apiKey, onStatusChange }) {
   );
 }
 
+function ContactMessages({ items, loading, onRefresh }) {
+  return (
+    <section className="mt-6">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-sm font-bold text-brand-dark"><Mail size={18} className="text-brand-green" /> Contact messages and account requests</div>
+        <button type="button" onClick={onRefresh} disabled={loading} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-dark shadow-soft ring-1 ring-black/5 disabled:opacity-50"><RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Refresh</button>
+      </div>
+      {loading && !items.length ? (
+        <div className="mt-5 flex justify-center rounded-3xl bg-white p-12 text-brand-muted"><Loader2 className="animate-spin" /> Loading messages…</div>
+      ) : !items.length ? (
+        <div className="mt-5 rounded-3xl bg-white p-12 text-center text-brand-muted shadow-soft">No contact messages found.</div>
+      ) : (
+        <div className="mt-5 space-y-4">
+          {items.map((item) => (
+            <article key={item._id} className="rounded-3xl bg-white p-5 shadow-soft ring-1 ring-black/5 sm:p-7">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div><h2 className="text-lg font-extrabold text-brand-dark">{item.subject || 'No subject'}</h2><p className="mt-1 text-sm font-bold text-brand-green">{item.name} · {item.email}</p></div>
+                <time className="text-xs font-semibold text-brand-muted">{formatDate(item.createdAt)}</time>
+              </div>
+              <p className="mt-4 whitespace-pre-wrap rounded-2xl bg-brand-light/70 p-4 text-sm leading-relaxed text-brand-text">{item.message}</p>
+              <p className="mt-3 text-xs font-bold text-brand-muted">Email notification: {item.notification?.status || '—'}</p>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function Admin() {
   const [apiKey, setApiKey] = useState(readKey);
   const [loginError, setLoginError] = useState('');
@@ -254,6 +283,26 @@ export default function Admin() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [tab, setTab] = useState('supermarket');
+  const [contactItems, setContactItems] = useState([]);
+  const [contactLoading, setContactLoading] = useState(false);
+
+  const loadContactMessages = async (key = apiKey) => {
+    if (!key) return;
+    setContactLoading(true);
+    setError('');
+    try {
+      const response = await getAdminContactMessages(key);
+      setContactItems(response.data.items || []);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        clearKey();
+        setApiKey('');
+        setLoginError('That admin key was not accepted.');
+      } else setError(err.message || 'Could not load contact messages.');
+    } finally {
+      setContactLoading(false);
+    }
+  };
 
   const loadRequests = useCallback(async (key = apiKey, nextPage = page, nextStatus = status) => {
     if (!key) return false;
@@ -320,6 +369,8 @@ export default function Admin() {
             <h1 className="mt-2 break-words text-2xl font-extrabold sm:text-4xl">
               {tab === 'requests'
                 ? 'Customer requests'
+                : tab === 'contacts'
+                  ? 'Contact messages and deletion requests'
                 : tab === 'supermarket'
                   ? 'Supermarket Management'
                 : tab === 'site'
@@ -327,7 +378,9 @@ export default function Admin() {
                   : 'Admin dashboard'}
             </h1>
             <p className="mt-2 max-w-3xl break-words text-sm text-white/65 sm:text-base">
-              {tab === 'riders'
+              {tab === 'contacts'
+                ? `${contactItems.length} contact message${contactItems.length === 1 ? '' : 's'}`
+                : tab === 'riders'
                 ? 'Review rider applications and onboarding'
                 : tab === 'supermarket'
                   ? 'Karpagam CO-OP SuperMarket delivery operations'
@@ -354,6 +407,9 @@ export default function Admin() {
           </button>
           <button type="button" role="tab" aria-selected={tab === 'requests'} onClick={() => setTab('requests')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'requests' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Customer requests
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'contacts'} onClick={() => { setTab('contacts'); loadContactMessages(); }} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'contacts' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
+            Contact messages
           </button>
           <button type="button" role="tab" aria-selected={tab === 'riders'} onClick={() => setTab('riders')} className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:flex-1 sm:px-4 sm:text-sm ${tab === 'riders' ? 'bg-brand-dark text-brand-yellow' : 'text-brand-muted hover:bg-brand-light'}`}>
             Rider applications
@@ -386,6 +442,8 @@ export default function Admin() {
             apiKey={apiKey}
             onUnauthorized={() => { clearKey(); setApiKey(''); setLoginError('That admin key was not accepted.'); }}
           />
+        ) : tab === 'contacts' ? (
+          <ContactMessages items={contactItems} loading={contactLoading} onRefresh={() => loadContactMessages()} />
         ) : (
         <>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

@@ -72,6 +72,12 @@ export function getAdminRequests(apiKey, { page = 1, status = '' } = {}) {
   });
 }
 
+export function getAdminContactMessages(apiKey, { page = 1, q = '' } = {}) {
+  const params = new URLSearchParams({ page: String(page), limit: '25' });
+  if (q) params.set('q', q);
+  return request(`/admin/contact-messages?${params.toString()}`, { headers: { 'x-api-key': apiKey } });
+}
+
 export function updateAdminRequestStatus(apiKey, requestId, status) {
   return request(`/admin/requests/${encodeURIComponent(requestId)}/status`, {
     method: 'PATCH',

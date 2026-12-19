@@ -146,6 +146,7 @@ export default function Footer() {
               { to: '/request/history', label: 'My Requests' },
               { to: '/prohibited-items-policy', label: 'Prohibited Items Policy' },
               { to: '/privacy', label: 'Privacy Policy' },
+              { to: '/delete-account', label: 'Delete Account' },
               { to: '/terms', label: 'Terms and Conditions' },
             ].map((l) => (
               <li key={`${l.to}-${l.label}`}>

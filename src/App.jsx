@@ -11,6 +11,7 @@ const HowItWorks = lazy(() => import('./pages/HowItWorks.jsx'));
 const About = lazy(() => import('./pages/About.jsx'));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
 const Privacy = lazy(() => import('./pages/Privacy.jsx'));
+const DeleteAccount = lazy(() => import('./pages/DeleteAccount.jsx'));
 const Terms = lazy(() => import('./pages/Terms.jsx'));
 const ProhibitedItemsPolicy = lazy(() => import('./pages/ProhibitedItemsPolicy.jsx'));
 const GalleryDetail = lazy(() => import('./pages/GalleryDetail.jsx'));
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="privacy" element={<Privacy />} />
+          <Route path="delete-account" element={<DeleteAccount />} />
           <Route path="terms" element={<Terms />} />
           <Route path="prohibited-items-policy" element={<ProhibitedItemsPolicy />} />
           <Route path="gallery/:slug" element={<GalleryDetail />} />
