@@ -239,10 +239,15 @@ export default function Footer() {
           })()}
 
           <div className="mt-8 border-l-4 border-[#FFC928] pl-4">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#FFC928]">Founder &amp; Chairman</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-white">G. Gopinath</p>
-            <p className="mt-5 text-sm font-bold uppercase tracking-[0.16em] text-[#FFC928]">Co-founders</p>
-            <p className="mt-1 text-base font-semibold text-white">S. Mahalakshmi  · Dr M. Prabhu · A. Eshwaramoorthy · M. Babu</p>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#FFC928]">Leadership team</p>
+            <div className="mt-3 space-y-2 text-sm text-white/85">
+              <p><span className="font-extrabold text-white">G. Saranya</span> — Founder, Non Executive</p>
+              <p><span className="font-extrabold text-white">G. Gopinath</span> — Co Founder, Executive Director - Business Development</p>
+              <p><span className="font-extrabold text-white">S. Mahalakshmi</span> — Co Founder, Executive Director - Finance</p>
+              <p><span className="font-extrabold text-white">A. Eswaramoorthy</span> — Co Founder, Executive Director - HR&amp;GS</p>
+              <p><span className="font-extrabold text-white">M. Prabhu</span> — Co Founder, Executive Director - Planning</p>
+              <p><span className="font-extrabold text-white">M. Babu</span> — Co Founder, Executive Director - Operations</p>
+            </div>
           </div>
         </motion.div>
       </div>

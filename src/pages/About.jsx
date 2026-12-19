@@ -29,6 +29,7 @@ import TiltCard from '../components/TiltCard.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import heroVisual from '../assets/image.png';
 import founderImage from '../assets/Founder.png';
+import founder1Image from '../assets/Founder1.png';
 import cofounder1Image from '../assets/Cofounder1.png';
 import cofounder2Image from '../assets/Cofounder2.png';
 import cofounder3Image from '../assets/Cofounder3.png';
@@ -86,11 +87,13 @@ const CANNOT = [
   'Start a delivery without confirming details with you',
 ];
 
-const COFOUNDERS = [
-  { name: 'S. Mahalakshmi ', image: cofounder1Image },
-  { name: 'Dr M. Prabhu', image: cofounder2Image },
-  { name: 'A. Eshwaramoorthy', image: cofounder3Image },
-  { name: 'M. Babu', image: cofounder4Image },
+const LEADERS = [
+  { name: 'G. Saranya', role: 'Founder, Non Executive', image: founder1Image },
+  { name: 'G. Gopinath', role: 'Co Founder, Executive Director - Business Development', image: founderImage },
+  { name: 'S. Mahalakshmi', role: 'Co Founder, Executive Director - Finance', image: cofounder1Image },
+  { name: 'A. Eswaramoorthy', role: 'Co Founder, Executive Director - HR&GS', image: cofounder3Image },
+  { name: 'M. Prabhu', role: 'Co Founder, Executive Director - Planning', image: cofounder2Image },
+  { name: 'M. Babu', role: 'Co Founder, Executive Director - Operations', image: cofounder4Image },
 ];
 
 /* ---------------------------------------------------------- local styles */
@@ -262,62 +265,38 @@ export default function About() {
             description="A close-knit team with one shared purpose: making local delivery feel more human."
           />
 
-          <Reveal className="mt-14">
-            <article className="relative grid overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.06] text-white shadow-lift backdrop-blur-xl lg:grid-cols-[0.8fr_1.2fr]">
-              <div className="absolute -left-8 -top-8 h-32 w-32 rounded-full border-[18px] border-brand-yellow/30" aria-hidden="true" />
-              <div className="relative m-4 min-h-[22rem] overflow-hidden rounded-[2rem] bg-brand-yellow sm:min-h-[30rem] lg:m-5">
-                <img
-                  src={founderImage}
-                  alt="Gopinath, Founder and Chairman of City Delivery Services"
-                  className="absolute inset-0 h-full w-full object-cover object-top"
-                  decoding="async"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 to-transparent" aria-hidden="true" />
-                <span className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-dark shadow-lg">
-                  Founder &amp; Chairman
-                </span>
-              </div>
-              <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
-                <span className="text-6xl font-black leading-none text-brand-yellow/30" aria-hidden="true">“</span>
-                <h3 className="-mt-3 text-4xl font-extrabold sm:text-5xl">Gopinath</h3>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-                  City Delivery Services is guided by a simple belief: local service should feel personal, dependable and easy to reach. Gopinath leads the team with that promise at the centre of every request.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3 text-sm font-bold">
-                  <span className="rounded-full bg-brand-yellow px-4 py-2 text-brand-dark">Personal service</span>
-                  <span className="rounded-full border border-white/15 px-4 py-2 text-white/75">Community first</span>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-
           <div className="mt-20">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="eyebrow">Our leadership team</span>
-                <h3 className="mt-5 text-3xl font-extrabold sm:text-4xl">Co-founders</h3>
+                <h3 className="mt-5 text-3xl font-extrabold sm:text-4xl">The people behind the service</h3>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-white/55 sm:text-right">
-                The people who bring local knowledge, warmth and care to every delivery.
+                A leadership team bringing local knowledge, care and operational experience to every delivery.
               </p>
             </div>
-            <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {COFOUNDERS.map((person) => (
+            <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {LEADERS.map((person) => (
                 <StaggerItem key={person.name}>
                   <article className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] shadow-lift backdrop-blur-xl">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-brand-yellow/20">
-                      <img
-                        src={person.image}
-                        alt={`${person.name}, Co-founder of City Delivery Services`}
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent opacity-70" aria-hidden="true" />
+                    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-brand-yellow/15">
+                      {person.image ? (
+                        <img
+                          src={person.image}
+                          alt={`${person.name}, City Delivery Services leadership team`}
+                          className="h-full w-full object-contain object-top transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <span className="grid h-24 w-24 place-items-center rounded-full bg-brand-yellow text-3xl font-black text-brand-dark shadow-lg">
+                          GS
+                        </span>
+                      )}
                     </div>
                     <div className="p-5">
                       <h3 className="text-xl font-extrabold">{person.name}</h3>
-                      <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-brand-yellow">Co-founder</p>
+                      <p className="mt-2 text-sm font-bold leading-relaxed text-brand-yellow">{person.role}</p>
                     </div>
                   </article>
                 </StaggerItem>
