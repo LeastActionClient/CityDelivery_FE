@@ -17,6 +17,7 @@ const GalleryDetail = lazy(() => import('./pages/GalleryDetail.jsx'));
 const BecomeRider = lazy(() => import('./pages/BecomeRider.jsx'));
 const RiderRegister = lazy(() => import('./pages/RiderRegister.jsx'));
 const RiderStatus = lazy(() => import('./pages/RiderStatus.jsx'));
+const RiderLogin = lazy(() => import('./pages/RiderLogin.jsx'));
 const BecomeFranchise = lazy(() => import('./pages/BecomeFranchise.jsx'));
 const FranchiseRegister = lazy(() => import('./pages/FranchiseRegister.jsx'));
 const FranchiseStatus = lazy(() => import('./pages/FranchiseStatus.jsx'));
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="become-a-rider" element={<BecomeRider />} />
           <Route path="rider/register" element={<RiderRegister />} />
           <Route path="rider/status" element={<RiderStatus />} />
+          <Route path="rider/login" element={<RiderLogin />} />
           <Route path="become-a-franchise" element={<BecomeFranchise />} />
           <Route path="franchise/register" element={<FranchiseRegister />} />
           <Route path="franchise/status" element={<FranchiseStatus />} />

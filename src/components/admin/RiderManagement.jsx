@@ -74,6 +74,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
   const [audit, setAudit] = useState([]);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [activeAction, setActiveAction] = useState('');
   const [settings, setSettings] = useState(null);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -152,9 +153,10 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
     saveSensitiveKey(value);
   };
 
-  const runAction = async (action) => {
+  const runAction = async (actionName, action) => {
     if (!selected || busy) return;
     setBusy(true);
+    setActiveAction(actionName);
     setError('');
     try {
       await action();
@@ -162,6 +164,7 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
     } catch (err) {
       handleError(err);
     } finally {
+      setActiveAction('');
       setBusy(false);
     }
   };
@@ -381,16 +384,74 @@ export default function RiderManagement({ apiKey, onUnauthorized }) {
                   <textarea rows="3" value={note} onChange={(event) => { setNote(event.target.value); setError(''); }} placeholder="Required for rejection or document requests" className="field mt-1.5 min-h-[88px] resize-y" />
                 </label>
                 <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:flex-wrap [&>button]:w-full [&>button]:justify-center sm:[&>button]:w-auto">
-                  <button type="button" disabled={busy} onClick={() => runAction(() => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Under Review' }))} className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2.5 text-sm font-bold text-blue-900"><Eye size={16} /> Mark under review</button>
-                  <button type="button" disabled={busy} onClick={() => runAction(() => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Approved' }))} className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2.5 text-sm font-bold text-emerald-900"><UserCheck size={16} /> Approve</button>
-                  <button type="button" disabled={busy} onClick={() => { if (requireNote()) runAction(() => requestAdminRiderDocuments(apiKey, sensitiveKey, detail.applicationId, note.trim())); }} className="inline-flex items-center gap-2 rounded-full bg-violet-100 px-4 py-2.5 text-sm font-bold text-violet-900"><FileText size={16} /> Request documents</button>
-                  <button type="button" disabled={busy} onClick={() => { if (requireNote()) runAction(() => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Rejected', reason: note.trim() })); }} className="inline-flex items-center gap-2 rounded-full bg-red-100 px-4 py-2.5 text-sm font-bold text-red-900"><Ban size={16} /> Reject</button>
-                  <button type="button" disabled={busy} onClick={() => runAction(() => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Inactive' }))} className="inline-flex items-center gap-2 rounded-full bg-slate-200 px-4 py-2.5 text-sm font-bold text-slate-800"><Ban size={16} /> Mark inactive</button>
-                  <button type="button" disabled={busy || detail.applicationStatus !== 'Approved'} onClick={() => runAction(() => setAdminRiderActivation(apiKey, sensitiveKey, detail.applicationId, !detail.active))}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold ${detail.active ? 'bg-slate-800 text-white' : 'bg-brand-green text-white'} disabled:opacity-40`}>
-                    <BadgeCheck size={16} /> {detail.active ? 'Deactivate rider' : 'Activate rider'}
-                  </button>
-                  <button type="button" disabled={busy} onClick={() => runAction(() => retryAdminRiderNotifications(apiKey, sensitiveKey, detail.applicationId))} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-brand-dark ring-1 ring-black/10"><RefreshCw size={16} /> Retry emails</button>
+                  {[
+                    {
+                      id: 'review',
+                      label: 'Mark under review',
+                      Icon: Eye,
+                      className: 'bg-blue-100 text-blue-900',
+                      onClick: () => runAction('review', () => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Under Review' })),
+                    },
+                    {
+                      id: 'approve',
+                      label: 'Approve',
+                      Icon: UserCheck,
+                      className: 'bg-emerald-100 text-emerald-900',
+                      onClick: () => runAction('approve', () => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Approved' })),
+                    },
+                    {
+                      id: 'documents',
+                      label: 'Request documents',
+                      Icon: FileText,
+                      className: 'bg-violet-100 text-violet-900',
+                      onClick: () => { if (requireNote()) runAction('documents', () => requestAdminRiderDocuments(apiKey, sensitiveKey, detail.applicationId, note.trim())); },
+                    },
+                    {
+                      id: 'reject',
+                      label: 'Reject',
+                      Icon: Ban,
+                      className: 'bg-red-100 text-red-900',
+                      onClick: () => { if (requireNote()) runAction('reject', () => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Rejected', reason: note.trim() })); },
+                    },
+                    {
+                      id: 'inactive',
+                      label: 'Mark inactive',
+                      Icon: Ban,
+                      className: 'bg-slate-200 text-slate-800',
+                      onClick: () => runAction('inactive', () => updateAdminRiderStatus(apiKey, sensitiveKey, detail.applicationId, { status: 'Inactive' })),
+                    },
+                    {
+                      id: 'activation',
+                      label: detail.active ? 'Deactivate rider' : 'Activate rider',
+                      Icon: BadgeCheck,
+                      disabled: detail.applicationStatus !== 'Approved',
+                      className: detail.active ? 'bg-slate-800 text-white' : 'bg-brand-green text-white',
+                      onClick: () => {
+                        if (detail.active) return runAction('activation', () => setAdminRiderActivation(apiKey, sensitiveKey, detail.applicationId, false));
+                        const password = window.prompt('Create a rider login password (minimum 8 characters):');
+                        if (!password || password.length < 8) return setError('Activation requires a password of at least 8 characters.');
+                        return runAction('activation', () => setAdminRiderActivation(apiKey, sensitiveKey, detail.applicationId, true, password));
+                      },
+                    },
+                    {
+                      id: 'retry',
+                      label: 'Retry emails',
+                      Icon: RefreshCw,
+                      className: 'bg-white text-brand-dark ring-1 ring-black/10',
+                      onClick: () => runAction('retry', () => retryAdminRiderNotifications(apiKey, sensitiveKey, detail.applicationId)),
+                    },
+                  ].map(({ id, label, Icon, className, onClick, disabled }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      disabled={busy || disabled}
+                      onClick={onClick}
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold disabled:opacity-40 ${className}`}
+                    >
+                      {activeAction === id ? <Loader2 size={16} className="animate-spin" /> : <Icon size={16} />}
+                      {label}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>

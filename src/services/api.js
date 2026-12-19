@@ -107,6 +107,33 @@ export function checkRiderStatus(applicationId) {
   });
 }
 
+function riderHeaders(token, json = false) {
+  return {
+    Authorization: `Bearer ${token}`,
+    ...(json ? { 'Content-Type': 'application/json' } : {}),
+  };
+}
+
+export function riderLogin(identity, password) {
+  return request('/rider/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: identity, password }),
+  });
+}
+
+export function getRiderProfile(token) {
+  return request('/rider/profile', { headers: riderHeaders(token) });
+}
+
+export function deactivateRiderAccount(token) {
+  return request('/rider/profile/deactivate', {
+    method: 'PATCH',
+    headers: riderHeaders(token, true),
+    body: JSON.stringify({}),
+  });
+}
+
 export function getAdminRiders(apiKey, sensitiveKey, { page = 1, status = '', q = '', area = '' } = {}) {
   const params = new URLSearchParams({ page: String(page), limit: '25' });
   if (status) params.set('status', status);
@@ -139,11 +166,11 @@ export function requestAdminRiderDocuments(apiKey, sensitiveKey, id, message) {
   });
 }
 
-export function setAdminRiderActivation(apiKey, sensitiveKey, id, active) {
+export function setAdminRiderActivation(apiKey, sensitiveKey, id, active, password = '') {
   return request(`/admin/riders/${encodeURIComponent(id)}/activation`, {
     method: 'PATCH',
     headers: riderAdminHeaders(apiKey, sensitiveKey, true),
-    body: JSON.stringify({ active }),
+    body: JSON.stringify({ active, ...(password ? { password } : {}) }),
   });
 }
 
@@ -297,7 +324,14 @@ export function retryAdminFranchiseNotifications(apiKey, role, id) {
 function supermarketHeaders(apiKey, json = false) {
   return { 'x-api-key': apiKey, ...(json ? { 'Content-Type': 'application/json' } : {}) };
 }
-export function getSupermarketDashboard(apiKey) { return request('/supermarket/dashboard', { headers: supermarketHeaders(apiKey) }); }
+export function getSupermarketDashboard(apiKey, { from = '', to = '', q = '' } = {}) {
+  const params = new URLSearchParams();
+  if (from) params.set('from', from);
+  if (to) params.set('to', to);
+  if (q) params.set('q', q);
+  const suffix = params.toString() ? `?${params.toString()}` : '';
+  return request(`/supermarket/dashboard${suffix}`, { headers: supermarketHeaders(apiKey) });
+}
 export function getSupermarketOrders(apiKey, params = {}) { const query = new URLSearchParams(params); return request(`/supermarket/orders?${query}`, { headers: supermarketHeaders(apiKey) }); }
 export function createSupermarketTestOrder(apiKey, payload) { return request('/supermarket/orders/test', { method: 'POST', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(payload) }); }
 export function deleteSupermarketTestOrders(apiKey) { return request('/supermarket/orders/test', { method: 'DELETE', headers: supermarketHeaders(apiKey) }); }
@@ -311,3 +345,4 @@ export function getSupermarketIntegrationSettings(apiKey) { return request('/sup
 export function saveSupermarketIntegrationSettings(apiKey, payload) { return request('/supermarket/integration/settings', { method: 'PATCH', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(payload) }); }
 export function testSupermarketIntegration(apiKey) { return request('/supermarket/integration/test', { method: 'POST', headers: supermarketHeaders(apiKey) }); }
 export function syncSupermarketOrders(apiKey, updatedSince) { return request('/supermarket/integration/sync', { method: 'POST', headers: supermarketHeaders(apiKey, true), body: JSON.stringify(updatedSince ? { updatedSince } : {}) }); }
+export function assignReadySupermarketOrders(apiKey) { return request('/supermarket/integration/assign-ready', { method: 'POST', headers: supermarketHeaders(apiKey, true), body: '{}' }); }
